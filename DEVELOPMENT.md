@@ -9,10 +9,11 @@ The portfolio is a Vite app built with React and TypeScript. Use Node.js 22.12+ 
 
 ## Updating content
 
-- The introduction and clock are in `components/Hero.tsx`. The biography and tech stack are in `App.tsx`.
+- The introduction is in `components/Hero.tsx`. The biography and tech stack are in `App.tsx`.
 - Edit the project list and case studies in `components/ProjectsGrid.tsx`. The screenshots in `public/` have a 1360 × 900 aspect ratio.
 - Update GitHub and LinkedIn in `components/Brand.tsx` and check the fallback links in `index.html`.
-- The portrait texture is `public/jawagar.webp`. The WebGL scene in `components/studio.ts` places the portrait inside a moving ring. `components/Sculpture.tsx` manages playback and switches to `public/sculpture.webp` for reduced motion and devices without WebGL 2. Update both images and the social card together when replacing the portrait.
+- The full-colour portrait and twilight landscape are in `public/jawagar.webp` and `public/horizon.webp`. Update the social card when changing the portrait.
+- `components/stars.ts` draws the 3D particles, meteors and pointer trail. `components/NightSky.tsx` handles playback, still mode and the portrait.
 
 ## Before publishing
 

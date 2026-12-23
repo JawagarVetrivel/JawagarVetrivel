@@ -4,6 +4,7 @@ import { Mark } from './Brand'
 
 const sections = ['Home', 'Work', 'About']
 export default function Navbar() {
+  const [overSky, setOverSky] = useState(true)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState('home')
   useEffect(() => {
@@ -11,6 +12,7 @@ export default function Navbar() {
       document.getElementById(name.toLowerCase())!,
     )
     const check = () => {
+      setOverSky(scrollY < 24)
       const current = elements
         .filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.35)
         .pop()
@@ -33,7 +35,7 @@ export default function Navbar() {
   }, [open])
   return (
     <header
-      className="page-header"
+      className={`page-header${overSky && !open ? ' clear' : ''}`}
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false)
       }}
@@ -62,12 +64,12 @@ export default function Navbar() {
               aria-current={active === name.toLowerCase() ? 'location' : undefined}
               href={'#' + name.toLowerCase()}
             >
-              {name}
+              {name === 'Work' ? 'Projects' : name}
             </a>
           ))}
         </nav>
         <a className="pill talk" href="#contact">
-          Let’s talk <ArrowUpRight size={18} />
+          Get in touch <ArrowUpRight size={18} />
         </a>
       </div>
     </header>

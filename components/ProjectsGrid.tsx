@@ -10,7 +10,7 @@ const projects = [
     url: 'https://lost-found-woad.vercel.app/',
     type: 'Campus utility',
     summary:
-      'Connecting lost and found reports, even when two people describe the same item differently.',
+      'A campus search tool that matches lost items with found reports, even when the descriptions differ.',
     stack: ['TypeScript', 'React', 'Node.js', 'Express', 'Supabase', 'Gemini'],
     details: [
       [
@@ -33,8 +33,7 @@ const projects = [
     repo: 'IQ_Arena',
     url: 'https://iq-arena-two.vercel.app/',
     type: 'Interactive quiz',
-    summary:
-      'A timed quiz you can share with friends to see how your scores stack up on a challenge leaderboard.',
+    summary: 'A timed quiz with shareable challenges and a leaderboard for each group of friends.',
     stack: ['TypeScript', 'React', 'Node.js', 'Express', 'Firebase'],
     details: [
       [
@@ -82,11 +81,11 @@ export default function ProjectsGrid() {
     <section className="section wrap" id="work" aria-labelledby="work-title">
       <div className="eyebrow">
         <Asterisk />
-        01 / Projects
+        Portfolio
       </div>
       <div className="section-title">
         <h2 id="work-title">
-          Selected work<span>.</span>
+          Selected <em>projects.</em>
         </h2>
         <a className="plain" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
           All repositories <ArrowUpRight size={18} />
@@ -99,6 +98,18 @@ export default function ProjectsGrid() {
               className="project"
               aria-label={'Explore ' + project.name}
               aria-haspopup="dialog"
+              onPointerMove={(e) => {
+                if (
+                  e.pointerType === 'touch' ||
+                  matchMedia('(prefers-reduced-motion: reduce)').matches
+                )
+                  return
+                const box = e.currentTarget.getBoundingClientRect()
+                const x = (e.clientX - box.left) / box.width - 0.5
+                const y = (e.clientY - box.top) / box.height - 0.5
+                e.currentTarget.style.setProperty('--rx', -y * 17 + 'deg')
+                e.currentTarget.style.setProperty('--ry', x * 23 + 'deg')
+              }}
               onClick={() => {
                 setSelected(project)
                 dialog.current!.showModal()

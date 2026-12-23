@@ -1,23 +1,16 @@
 export function Mark() {
   return (
     <a className="mark" href="#home" aria-label="Jawagar Vetrivel home">
-      JV<span>.</span>
+      JV
+      <Asterisk />
     </a>
   )
 }
 
 export function Asterisk() {
   return (
-    <svg className="asterisk" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-      {Array.from({ length: 6 }, (_, i) => (
-        <path
-          key={i}
-          stroke="currentColor"
-          strokeWidth="2.6"
-          transform={`rotate(${i * 30} 12 12)`}
-          d="M0 12H24"
-        />
-      ))}
+    <svg className="asterisk" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 0C13.4 8.9 15.4 10.5 24 12 15.4 13.5 13.4 15.1 12 24 10.6 15.1 8.6 13.5 0 12 8.6 10.5 10.6 8.9 12 0Z" />
     </svg>
   )
 }

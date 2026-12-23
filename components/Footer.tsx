@@ -7,22 +7,25 @@ export default function Footer() {
       <div className="wrap">
         <div className="eyebrow">
           <Asterisk />
-          03 / Contact
+          Contact
+          <Asterisk />
         </div>
-        <h2>Let’s talk.</h2>
+        <h2>
+          Let’s <em>connect.</em>
+        </h2>
         <div className="actions">
-          <a className="pill" href={linkedin} target="_blank" rel="noreferrer">
-            Connect on LinkedIn <ArrowUpRight size={20} />
+          <a className="pill primary" href={linkedin} target="_blank" rel="noreferrer">
+            LinkedIn <ArrowUpRight size={19} />
           </a>
           <a className="plain" href={github} target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight size={18} />
+            GitHub <ArrowUpRight size={19} />
           </a>
         </div>
         <div className="end">
           <Mark />
           <small>© {new Date().getFullYear()} Jawagar Vetrivel</small>
           <a className="plain" href="#home">
-            Back to top <ArrowUp size={18} />
+            Back to top <ArrowUp size={16} />
           </a>
         </div>
       </div>
