@@ -299,7 +299,7 @@ nav a::before,
 @media (pointer: fine) {
   .studio {
     cursor:
-      url('/pointer.svg') 2 2,
+      url('/pointer.svg') 1 1,
       auto;
   }
 }
@@ -310,39 +310,51 @@ nav a::before,
   overflow: hidden;
   pointer-events: none;
 }
-.cursor-follower::before,
-.cursor-follower::after {
-  content: '';
+.cursor-dot,
+.cursor-ring {
   position: absolute;
   top: 0;
   left: 0;
-  translate: var(--x) var(--y);
   border-radius: 50%;
-  box-shadow: 0 0 0 1px #fcf8ff9c;
+  will-change: translate;
 }
-/* Keep the dot at the arrow tip. Only the outer ring trails the pointer. */
-.cursor-follower::after {
-  margin: -3px;
-  width: 6px;
-  height: 6px;
-  background: var(--ink);
+.cursor-dot {
+  margin: -4px;
+  width: 8px;
+  height: 8px;
+  background: radial-gradient(circle at 33% 24%, #b39bde, #5f317c 27%, var(--ink) 72%);
+  box-shadow: 0 0 0 1px #fff9, 0 1px 3px #36104955;
 }
-.cursor-follower::before {
-  box-sizing: border-box;
-  margin: -17px;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--ink);
-  transition:
-    translate 240ms cubic-bezier(0.18, 0.85, 0.3, 1),
-    scale 160ms ease-out;
+.cursor-ring {
+  margin: -20px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(145deg, #fff4, #eee6ff08 43%, #d9caff18 70%, #fff3);
+  box-shadow:
+    inset 1px 1px 2px #fff9,
+    inset -1px -1px 2px #895ac75c,
+    0 1px 3px #562a853b;
+  transition: scale 240ms cubic-bezier(0.22, 0.8, 0.25, 1);
 }
-.cursor-follower.interactive::before {
-  scale: 1.24;
+/* Reflected highlights around a clear center keep text underneath sharp. */
+.cursor-ring::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: conic-gradient(
+    from -45deg,
+    white, #dac4ff 13%, #ffeffe 26%, #a285d9 38%, white 49%,
+    #e7c6ff 57%, #986ad9 74%, #fff 88%, #eedcff 93%, white
+  );
+  mask: radial-gradient(closest-side, transparent 89%, black 94%);
 }
-.cursor-follower.pressed::before {
-  scale: 0.65;
-  transition-duration: 240ms, 85ms;
+.cursor-follower.interactive .cursor-ring {
+  scale: 1.15;
+}
+.cursor-follower.pressed .cursor-ring {
+  scale: 0.55;
+  transition-duration: 100ms;
 }
 @media (max-aspect-ratio: 3/2) and (min-width: 861px) {
   .name {
