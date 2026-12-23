@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="42" height="45" viewBox="0 0 42 45">
+  <defs>
+    <linearGradient id="a" x1="0" y1=".9" x2=".6" y2=".1">
+      <stop stop-color="#9186a2"/><stop offset=".42" stop-color="#d7d2dc"/><stop offset=".62" stop-color="white"/><stop offset=".91" stop-color="#fff"/><stop offset="1" stop-color="#c2bcce"/>
+    </linearGradient>
+    <path id="tip" d="M5 6Q3 1 9 4L35 19Q37 21 33 22L25 23L35 33Q37 35 34 37Q32 39 30 37L20 27L16 35Q14 38 13 33Z"/>
+    <filter id="shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <use href="#tip" transform="translate(-1 4)" filter="url(#shadow)" opacity=".6" fill="#240631"/>
+  <use href="#tip" transform="translate(-.6 1.7)" fill="#887996"/>
+  <use href="#tip" stroke="#fcf9fd" stroke-width=".5" fill="url(#a)"/>
+</svg>

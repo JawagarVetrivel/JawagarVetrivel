@@ -1,45 +1,38 @@
-import { ArrowDown } from 'lucide-react'
-import { Github, Linkedin, github, linkedin, Asterisk } from './Brand'
-import NightSky from './NightSky'
+import { useEffect, useRef } from 'react'
+import { ArrowDownRight } from 'lucide-react'
+import Nameplate from './Nameplate'
+import { mountGlass } from './glass'
+
+// Both portrait layers use the same framing. The alternative is the unretouched photo.
+const useOriginal = new URLSearchParams(location.search).get('portrait') === 'original'
 
 export default function Hero() {
+  const stage = useRef<HTMLDivElement>(null)
+  const portrait = useRef<HTMLImageElement>(null)
+  const wave = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => mountGlass(stage.current!, portrait.current!, wave.current!), [])
+
   return (
     <section className="hero" aria-labelledby="title">
-      <NightSky />
-      <div className="intro">
-        <div className="role eyebrow">
-          <Asterisk /> Full-stack developer <Asterisk />
-        </div>
-        <h1 id="title">
-          <span>Jawagar</span> <em>Vetrivel</em>
-        </h1>
-        <div className="invite">
-          <p>
-            I’m pursuing my B.Tech in Chennai, India, and I love bringing the web to life with code.
-          </p>
-          <a href="#work" className="pill primary">
-            Explore projects <ArrowDown size={18} />
-          </a>
+      <div className="studio" ref={stage}>
+        <Nameplate />
+        <img
+          className="portrait"
+          alt="Jawagar in his striped blue sweater"
+          src={useOriginal ? '/original.webp' : '/jawagar.webp'}
+          ref={portrait}
+          fetchPriority="high"
+        />
+        <div className="glass">
+          <canvas ref={wave} aria-hidden="true" />
         </div>
       </div>
-      <div className="socials">
-        <a
-          className="round"
-          href={github}
-          aria-label="GitHub profile"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Github />
-        </a>
-        <a
-          className="round"
-          href={linkedin}
-          aria-label="LinkedIn profile"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Linkedin />
+      <div className="intro">
+        <h2>Full-stack developer</h2>
+        <p>I’m a third-year B.Tech student in Chennai who loves exploring what the web can do.</p>
+        <a href="#work" className="pill primary">
+          View projects <ArrowDownRight />
         </a>
       </div>
     </section>

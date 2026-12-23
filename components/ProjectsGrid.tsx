@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { ArrowUpRight, X } from 'lucide-react'
-import { github, Github, Asterisk } from './Brand'
+import { github, Github } from './Brand'
 
 const projects = [
   {
@@ -79,14 +79,8 @@ export default function ProjectsGrid() {
   const dialog = useRef<HTMLDialogElement>(null)
   return (
     <section className="section wrap" id="work" aria-labelledby="work-title">
-      <div className="eyebrow">
-        <Asterisk />
-        Portfolio
-      </div>
       <div className="section-title">
-        <h2 id="work-title">
-          Selected <em>projects.</em>
-        </h2>
+        <h2 id="work-title">Selected projects</h2>
         <a className="plain" href={github + '?tab=repositories'} target="_blank" rel="noreferrer">
           All repositories <ArrowUpRight size={18} />
         </a>
