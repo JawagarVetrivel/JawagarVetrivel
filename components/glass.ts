@@ -1,6 +1,8 @@
 import vertexSource from './glass.vert?raw'
 import fragmentSource from './glass.frag?raw'
 
+const glassMotion = 0.85
+
 type Frame = {
   x: number
   y: number
@@ -63,8 +65,9 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement) {
         rect.width / bounds.width,
         rect.height / bounds.height,
       )
-      gl.uniform2f(motion, frame.x, frame.y)
-      gl.uniform3f(ripple, frame.cursor, frame.energy, frame.phase)
+      // Soften the displacement while keeping the ripple aligned with the cursor.
+      gl.uniform2f(motion, frame.x * glassMotion, frame.y * glassMotion)
+      gl.uniform3f(ripple, frame.cursor, frame.energy * glassMotion, frame.phase)
       gl.uniform1f(compact, +frame.compact)
       gl.uniform1f(flutes, frame.compact ? 27 : 47)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 514)

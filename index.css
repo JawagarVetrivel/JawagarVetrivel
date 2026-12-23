@@ -201,6 +201,8 @@ nav a::before,
     radial-gradient(ellipse at 73% 32%, #d6caff, transparent 64%), #cdb5ff;
   --dx: 0;
   --dy: 0;
+  --type-x: calc(var(--dx) * 1.15);
+  --type-y: calc(var(--dy) * 1.15);
 }
 .studio::before {
   content: '';
@@ -229,7 +231,7 @@ nav a::before,
   top: max(10.05%, var(--nav) + 5px);
   height: min(43.64%, 26.7vw);
   z-index: 1;
-  transform: translate3d(calc(var(--dx) * -0.75vw), calc(var(--dy) * -0.42vw), 0);
+  transform: translate3d(calc(var(--type-x) * -0.75vw), calc(var(--type-y) * -0.42vw), 0);
 }
 .signature {
   position: absolute;
@@ -238,7 +240,7 @@ nav a::before,
   left: 65.6%;
   z-index: 3;
   user-select: none;
-  transform: translate3d(calc(var(--dx) * 0.38vw), calc(var(--dy) * -0.75vw), 0);
+  transform: translate3d(calc(var(--type-x) * 0.38vw), calc(var(--type-y) * -0.75vw), 0);
 }
 .portrait {
   position: absolute;
@@ -297,9 +299,50 @@ nav a::before,
 @media (pointer: fine) {
   .studio {
     cursor:
-      url('/pointer.svg') 5 4,
+      url('/pointer.svg') 2 2,
       auto;
   }
+}
+.cursor-follower {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  overflow: hidden;
+  pointer-events: none;
+}
+.cursor-follower::before,
+.cursor-follower::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: var(--x) var(--y);
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fcf8ff9c;
+}
+/* Keep the dot at the arrow tip. Only the outer ring trails the pointer. */
+.cursor-follower::after {
+  margin: -3px;
+  width: 6px;
+  height: 6px;
+  background: var(--ink);
+}
+.cursor-follower::before {
+  box-sizing: border-box;
+  margin: -17px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--ink);
+  transition:
+    translate 240ms cubic-bezier(0.18, 0.85, 0.3, 1),
+    scale 160ms ease-out;
+}
+.cursor-follower.interactive::before {
+  scale: 1.24;
+}
+.cursor-follower.pressed::before {
+  scale: 0.65;
+  transition-duration: 240ms, 85ms;
 }
 @media (max-aspect-ratio: 3/2) and (min-width: 861px) {
   .name {
@@ -868,7 +911,7 @@ footer .actions {
 .fallback {
   background: url('/prism-desktop.webp') bottom right / 100% 100% no-repeat;
   transform-origin: right bottom;
-  transform: scaleY(calc(1 - var(--dy) * 0.1 + var(--dx) * 0.075));
+  transform: scaleY(calc(1 - var(--dy) * 0.085 + var(--dx) * 0.064));
 }
 .fallback canvas {
   visibility: hidden;

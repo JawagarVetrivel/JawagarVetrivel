@@ -2,6 +2,7 @@ import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import ProjectsGrid from './components/ProjectsGrid'
 import Footer from './components/Footer'
+import { useCursorFollower } from './components/useCursorFollower'
 import './index.css'
 
 const skills = [
@@ -12,6 +13,7 @@ const skills = [
 ]
 
 export default function App() {
+  useCursorFollower()
   return (
     <div id="home">
       <a className="skip" href="#work">
