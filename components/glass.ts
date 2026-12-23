@@ -78,7 +78,6 @@ function createRenderer(canvas: HTMLCanvasElement, image: HTMLImageElement) {
 
 export function mountGlass(stage: HTMLElement, photo: HTMLImageElement, canvas: HTMLCanvasElement) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)')
-  const mobile = matchMedia('(max-width: 860px)')
   const state: Frame = { x: 0, y: 0, energy: 0, phase: 0, compact: false, cursor: 0.6 }
   let renderer = createRenderer(canvas, photo)
   let targetX = 0,
@@ -101,7 +100,7 @@ export function mountGlass(stage: HTMLElement, photo: HTMLImageElement, canvas: 
     const offset = Math.hypot(targetX - state.x, targetY - state.y)
     state.energy = Math.min(1, state.energy * Math.exp(-seconds * 3.1) + offset * seconds * 9)
     state.phase = (state.phase + seconds * 5.8) % (2 * Math.PI)
-    state.compact = mobile.matches
+
     state.cursor = state.compact ? 0.5 + 0.5 * state.x : (0.1 + 0.5 * state.x) / 0.6
     stage.style.setProperty('--dx', state.x.toFixed(4))
     stage.style.setProperty('--dy', state.y.toFixed(4))
@@ -111,6 +110,8 @@ export function mountGlass(stage: HTMLElement, photo: HTMLImageElement, canvas: 
     if (offset > 0.001 || state.energy > 0.002) animate()
   }
   function resize() {
+    // The mobile material spans the stage. Let CSS own the breakpoint.
+    state.compact = canvas.clientWidth >= stage.clientWidth - 1
     const ratio = Math.min(devicePixelRatio, 2, 1650 / canvas.clientWidth)
     canvas.width = Math.round(canvas.clientWidth * ratio)
     canvas.height = Math.round(canvas.clientHeight * ratio)
@@ -148,6 +149,7 @@ export function mountGlass(stage: HTMLElement, photo: HTMLImageElement, canvas: 
   })
   const region = stage.parentElement!
   observer.observe(stage)
+  observer.observe(canvas)
   visibility.observe(stage)
   region.addEventListener('pointermove', move)
   region.addEventListener('pointerdown', move)
